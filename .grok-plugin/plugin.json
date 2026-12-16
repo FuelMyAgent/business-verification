@@ -1,0 +1,35 @@
+{
+  "name": "business-verification",
+  "version": "1.0.0",
+  "description": "Verify contractors, licensed professionals and companies from your AI agent: contractor licenses on 16 state boards (Arizona ROC, California CSLB, Florida DBPR, Texas TDLR, Washington L&I and 11 more) with status, bonds, insurance and discipline; professional licenses (CPAs, FINRA brokers, California, Illinois and Virginia boards, child care, cannabis, FMCSA motor carriers, city business licenses); company registrations and filings (Florida, New York, Colorado, Connecticut and Oregon registries, SEC EDGAR and Form D, US nonprofits, Polish KRS, EU Impressum, franchise registrations); UK sanctions screening and recent court opinions, combined into vendor due-diligence reports. Public records only, not a consumer reporting agency. Pay per record on your Apify account.",
+  "author": {
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com",
+    "url": "https://fuelmyagent.com"
+  },
+  "homepage": "https://github.com/FuelMyAgent/business-verification#readme",
+  "repository": "https://github.com/FuelMyAgent/business-verification",
+  "license": "MIT",
+  "keywords": [
+    "contractor license lookup",
+    "license verification",
+    "professional license",
+    "business verification",
+    "vendor due diligence",
+    "kyb",
+    "company registry",
+    "secretary of state",
+    "sunbiz",
+    "cslb",
+    "brokercheck",
+    "cpa verify",
+    "fmcsa",
+    "sec edgar",
+    "nonprofit lookup",
+    "sanctions screening",
+    "uk sanctions list",
+    "supplier onboarding",
+    "compliance",
+    "apify"
+  ]
+}

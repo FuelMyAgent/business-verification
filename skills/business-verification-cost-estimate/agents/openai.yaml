@@ -1,0 +1,14 @@
+# Generated copy of the Claude plugin file; edit the original in commands/ or agents/ and regenerate.
+interface:
+  display_name: "Business Verification Cost Estimate"
+  short_description: "What a license, company or vendor check costs on Apify"
+  brand_color: "#0F6B5C"
+  default_prompt: "Use $business-verification-cost-estimate to estimate the cost of checking 50 California contractor licenses."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "business-records"
+      description: "Apify's hosted MCP server limited to FuelMyAgent's Actors (sign in with Apify)"
+      transport: "streamable_http"
+      url: "https://mcp.apify.com/?tools=muhammadafzal/az-roc-contractor-license-scraper,muhammadafzal/cslb-california-scraper,muhammadafzal/colorado-contractor-leads,muhammadafzal/connecticut-contractor-directory-leads-scraper,muhammadafzal/florida-dbpr-contractor-directory,muhammadafzal/illinois-roofing-contractor-directory-leads-scraper,muhammadafzal/louisiana-contractor-license-lookup,muhammadafzal/massachusetts-construction-license-lookup,muhammadafzal/michigan-contractor-license-lookup,muhammadafzal/nc-licensing-board-general-contractors-scraper,muhammadafzal/nevada-contractor-license-lookup,muhammadafzal/oregon-ccb-contractor-directory-leads-scraper,muhammadafzal/tdlr-texas-scraper,muhammadafzal/tennessee-contractor-license-lookup,muhammadafzal/virginia-dpor-professional-license-scraper,muhammadafzal/washington-contractor-directory-leads-scraper,muhammadafzal/california-dca-professional-license-scraper,muhammadafzal/illinois-license-scraper,muhammadafzal/nasba-cpa-directory-scraper,muhammadafzal/finra-brokercheck-scraper,muhammadafzal/daycare-license-lookup-scraper,muhammadafzal/california-cannabis-license-scraper,muhammadafzal/fmcsa-carrier-safety-scraper,muhammadafzal/hdl-municipal-business-license-lookup,muhammadafzal/sunbiz-florida-business-scraper,muhammadafzal/ny-business-entity-scraper,muhammadafzal/co-ct-or-business-entity-registry,muhammadafzal/sec-edgar-scraper,muhammadafzal/sec-form-d-scraper,muhammadafzal/guidestar-propublica-nonprofit-scraper,muhammadafzal/poland-krs-financial-statements-scraper,muhammadafzal/poland-krz-national-debtor-registry-scraper,muhammadafzal/impressum-eu-legal-notice-extractor,muhammadafzal/minnesota-franchise-registrations-scraper,muhammadafzal/wisconsin-franchise-search-scraper,muhammadafzal/courtlistener-rss-scraper,muhammadafzal/uk-hm-treasury-sanctions-scraper"

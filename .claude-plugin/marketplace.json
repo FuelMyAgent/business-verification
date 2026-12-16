@@ -1,0 +1,28 @@
+{
+  "name": "fuelmyagent-verification",
+  "owner": {
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com"
+  },
+  "description": "FuelMyAgent plugins for Claude: business verification.",
+  "plugins": [
+    {
+      "name": "business-verification",
+      "source": "./",
+      "description": "Business Verification: contractor and professional license checks, company registry records and filings, UK sanctions screening and vendor due-diligence reports inside Claude. Public records only. Pay per record on Apify.",
+      "category": "productivity",
+      "tags": [
+        "license verification",
+        "contractor license",
+        "professional license",
+        "company records",
+        "business registry",
+        "sanctions screening",
+        "vendor due diligence",
+        "kyb",
+        "supplier onboarding",
+        "compliance"
+      ]
+    }
+  ]
+}

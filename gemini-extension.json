@@ -1,0 +1,15 @@
+{
+  "name": "business-verification",
+  "version": "1.0.0",
+  "description": "Verify contractors, licensed professionals and companies from your AI agent: contractor licenses on 16 state boards (Arizona ROC, California CSLB, Florida DBPR, Texas TDLR, Washington L&I and 11 more) with status, bonds, insurance and discipline; professional licenses (CPAs, FINRA brokers, California, Illinois and Virginia boards, child care, cannabis, FMCSA motor carriers, city business licenses); company registrations and filings (Florida, New York, Colorado, Connecticut and Oregon registries, SEC EDGAR and Form D, US nonprofits, Polish KRS, EU Impressum, franchise registrations); UK sanctions screening and recent court opinions, combined into vendor due-diligence reports. Public records only, not a consumer reporting agency. Pay per record on your Apify account.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "business-records": {
+      "url": "https://mcp.apify.com/?tools=muhammadafzal/az-roc-contractor-license-scraper,muhammadafzal/cslb-california-scraper,muhammadafzal/colorado-contractor-leads,muhammadafzal/connecticut-contractor-directory-leads-scraper,muhammadafzal/florida-dbpr-contractor-directory,muhammadafzal/illinois-roofing-contractor-directory-leads-scraper,muhammadafzal/louisiana-contractor-license-lookup,muhammadafzal/massachusetts-construction-license-lookup,muhammadafzal/michigan-contractor-license-lookup,muhammadafzal/nc-licensing-board-general-contractors-scraper,muhammadafzal/nevada-contractor-license-lookup,muhammadafzal/oregon-ccb-contractor-directory-leads-scraper,muhammadafzal/tdlr-texas-scraper,muhammadafzal/tennessee-contractor-license-lookup,muhammadafzal/virginia-dpor-professional-license-scraper,muhammadafzal/washington-contractor-directory-leads-scraper,muhammadafzal/california-dca-professional-license-scraper,muhammadafzal/illinois-license-scraper,muhammadafzal/nasba-cpa-directory-scraper,muhammadafzal/finra-brokercheck-scraper,muhammadafzal/daycare-license-lookup-scraper,muhammadafzal/california-cannabis-license-scraper,muhammadafzal/fmcsa-carrier-safety-scraper,muhammadafzal/hdl-municipal-business-license-lookup,muhammadafzal/sunbiz-florida-business-scraper,muhammadafzal/ny-business-entity-scraper,muhammadafzal/co-ct-or-business-entity-registry,muhammadafzal/sec-edgar-scraper,muhammadafzal/sec-form-d-scraper,muhammadafzal/guidestar-propublica-nonprofit-scraper,muhammadafzal/poland-krs-financial-statements-scraper,muhammadafzal/poland-krz-national-debtor-registry-scraper,muhammadafzal/impressum-eu-legal-notice-extractor,muhammadafzal/minnesota-franchise-registrations-scraper,muhammadafzal/wisconsin-franchise-search-scraper,muhammadafzal/courtlistener-rss-scraper,muhammadafzal/uk-hm-treasury-sanctions-scraper",
+      "type": "http",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}
