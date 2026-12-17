@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.1 (2026-12-17)
+
+Fixes from a live smoke test: 35 of the 37 Actors had one small test run with the plugin's own inputs.
+
+- Every skill now reads a run's status message before reporting "not found". A run can finish `SUCCEEDED` with no records and a message that starts "Failed", as the Nevada Actor did after the board's search page changed. That is now reported as a check that was not done.
+- Texas TDLR: the license-number example now uses TDLR's own format (`TACLA00028749C`). The previous example, Electricians `80019`, returned nothing. A number search that finds nothing now leads to a business-name search, not "not found".
+- Polish KRZ: the contract and skill now describe the observed `EMPTY`, `DATA` and `PARTIAL` signals instead of "not documented".
+- Confirmed by test runs and documented: Florida's empty lists clear the Miami and general-contractor defaults, a Sunbiz lookup by page URL does not run the "Disney" sample, and a clean KRZ lookup costs only the start fee.
+- Virginia DPOR: check the name in each row, because the first match of a name search can be a different business.
+- Illinois roofing: `licenseNumber` can be null on old records.
+- UK sanctions: a run takes about 80 seconds, because every run downloads the whole list.
+
 ## 1.0.0 (2026-12-17)
 
 First release.

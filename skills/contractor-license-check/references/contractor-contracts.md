@@ -1,6 +1,6 @@
 # Contractor license Actor contracts
 
-State contractor-board Actors, read on 2026-12-17 from the Actors' live schemas; none was run through the plugin before release. Paths in this file are relative to the `contractor-license-check` skill folder. Prices are in `../vendor-due-diligence/references/price-table.md`; Virginia (all DPOR professions, contractors included) is in `../professional-license-check/references/professional-contracts.md`. Tool names are `muhammadafzal--<slug>`, possibly with a server prefix, underscores or a shortened suffix.
+State contractor-board Actors, read on 2026-12-17 from the Actors' live schemas. All of them except Arizona and California CSLB had one small test run through these contracts the same day; notes that say "seen in a test run" come from those runs. Paths in this file are relative to the `contractor-license-check` skill folder. Prices are in `../vendor-due-diligence/references/price-table.md`; Virginia (all DPOR professions, contractors included) is in `../professional-license-check/references/professional-contracts.md`. Tool names are `muhammadafzal--<slug>`, possibly with a server prefix, underscores or a shortened suffix.
 
 Every input below rejects or ignores fields it does not list; never add fields. Dates are shown as each source gives them; several keep `MM/DD/YYYY`.
 
@@ -96,7 +96,7 @@ By name: `{"searchTerms": ["Gulf Breeze Roofing"], "cities": [], "licenseTypes":
 - `statuses`: `active`, `inactive`, `probation`, `suspended`, `expired`, `unknown`. Send `[]`.
 - `onlyBusinessLeads` (default true) drops individual licenses without a business name; send `false`.
 - `useBrowserFallback` (default true): leave it; it never solves CAPTCHAs. `maxResults`: default 100.
-- Whether an empty array clears a default is implied by the schema ("clear all") but not confirmed by a run: if a run returns Miami CGC rows only, report it as a failed check.
+- An empty array clears a default. In a test run, `cities`, `licenseTypes` and `statuses` sent as `[]` returned a Certified Building Contractor (CBC) license outside Miami. If a run still returns Miami CGC rows only, report it as a failed check.
 
 Dataset row: `licenseNumber`, `rawLicenseNumber`, `licenseTypeCode`, `licenseType`, `licenseClassCode`, `licenseClass`, `licenseeName` ("LAST, FIRST" for a qualifier), `businessName`, `isBusinessLead`, `status`, `isCurrent`, `primaryStatusCode`, `primaryStatus`, `secondaryStatusCode`, `secondaryStatus`, `originalLicensureDate`, `effectiveDate`, `expirationDate`, `renewalPeriod`, `addressLine1`, `addressLine2`, `addressLine3`, `city`, `state`, `postalCode`, `county`, `countyCode`, `fullAddress`, `sourceUrl` (the weekly file), `sourceLastModifiedAt`, `scrapedAt`.
 
@@ -115,7 +115,7 @@ By name: `{"businessNameContains": "Prairie Roofing", "includeInactiveStatuses":
 - `includeInactiveStatuses`: default **false** (hides suspended, expired, revoked, not renewed); send `true`.
 - `city`, `county`, `state`, `zip`: exact filters. `maxResults`: default 50. `pageSize` (default 500), `maxRetries` (default 2): leave.
 
-Dataset row: `businessName`, `doingBusinessAs`, `licenseNumber`, `licenseStatus`, `licenseType` ("ROOFING CONTRACTOR"), `licenseDescription`, `city`, `state`, `zip`, `county`, `originalIssueDate`, `effectiveDate`, `expirationDate`, `lastModifiedDate`, `everDisciplined`, `disciplineRecords[]` {caseNumber, action, startDate, endDate, reason}, `sourceTransactionRowsMerged`, `sourceUrl`, `licenseLookupUrl` (generic IDFPR lookup page), `scrapedAt`.
+Dataset row: `businessName`, `doingBusinessAs`, `licenseNumber` (can be null on old records; seen in a test run), `licenseStatus`, `licenseType` ("ROOFING CONTRACTOR"), `licenseDescription`, `city`, `state`, `zip`, `county`, `originalIssueDate`, `effectiveDate`, `expirationDate`, `lastModifiedDate`, `everDisciplined`, `disciplineRecords[]` {caseNumber, action, startDate, endDate, reason}, `sourceTransactionRowsMerged`, `sourceUrl`, `licenseLookupUrl` (generic IDFPR lookup page), `scrapedAt`.
 
 ---
 
@@ -202,6 +202,7 @@ By company: `{"searchMode": "companyName", "searchQuery": "Silver State Electric
 - `searchMode`: `licenseNumber` (default), `companyName`, `principalName`. `searchQuery`: **default "0014202"**, billed when missing; always send.
 - `nvBusinessId` (company mode only), `principalCompanyName` (principal mode only): refinements.
 - `maxResults`: default **1**, maximum 25. A name search with 1 returns only the first match: send 5.
+- In a test run on 2026-12-17 the Actor finished `SUCCEEDED` with no rows and the status message "Failed: the NSCB response could not be parsed or the request failed"; its `OUTPUT` record said the board's search page had changed. Read the status message before reporting "not found": a "Failed" message is a failed check.
 
 Dataset row: `licenseNumber`, `businessName`, `dbaName`, `nvBusinessId`, `licenseStatus`, `statusReason`, `statusDate`, `originDate`, `expirationDate`, `businessType`, `monetaryLimit` (text such as "$40,000.00"), `classifications[]`, `limitation`, `mailingAddress` and `physicalAddress` {street1, street2, city, state, postalCode, phone}, `principals[]` {name, relationship}, `qualifiedIndividuals[]` {name, qualifierType}, `bondDetails[]` {bondType, bondNumber, bondAgent, suretyCompany, amount, effectiveDate}, `searchMode`, `searchQuery`, `sourceUrl`, `sourceSearchUrl`, `retrievedAt`.
 
@@ -229,11 +230,11 @@ Texas Department of Licensing and Regulation license search with detail pages, f
 
 Input:
 ```json
-{"licenseType": "Electricians", "licenseNumber": "80019", "maxResults": 1}
+{"licenseType": "Air Conditioning Contractors", "licenseNumber": "TACLA00028749C", "maxResults": 1}
 ```
 By business: `{"licenseType": "Air Conditioning Contractors", "businessName": "NUVO HVAC", "maxResults": 5}`.
 - `licenseType`: the TDLR program, in TDLR's wording. The Actor accepts a long fixed list that its schema does not publish in full; documented values include `Electricians`, `Air Conditioning Contractors`, `A/C Technicians`, `Elevator Contractors`, `Cosmetologists`, `Tow Truck Operators`, `Auctioneers`, `Associate Auctioneers`, `Athletic Trainers`, `Audiologist`. Send it with every search. Several programs (Barbers, Massage Therapist, Mold Remediation) currently return nothing and cost only the start fee. Whether a license-number search works without a program is not documented.
-- `licenseNumber`: single-license verification. `businessName` or `ownerName` ("LAST, FIRST" or last name), never both: **"starts with"** matches, so send the beginning of the legal name.
+- `licenseNumber`: single-license verification, in TDLR's own format with its prefix (an air conditioning contractor license looks like `TACLA00028749C`); a test run with that number returned the full record. A test run with the Actor schema's example, Electricians `80019`, returned no license, so a bare number may not match: when a number search finds nothing, offer a business-name search before saying "not found". `businessName` or `ownerName` ("LAST, FIRST" or last name), never both: **"starts with"** matches, so send the beginning of the legal name.
 - `city`, `county` (the 254 Texas counties plus `Out Of State`), `zipCode`: filters. `technicianType` (`All` default, `Registered`, `Certified`): A/C Technicians only.
 - `maxResults`: default **50**; send 1 for a number and up to 5 for a name.
 

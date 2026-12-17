@@ -1,6 +1,6 @@
 # Sanctions Actor contract
 
-The UK sanctions Actor, read on 2026-12-17 from its live schema; it was not run through the plugin before release. Paths in this file are relative to the `sanctions-screening` skill folder. Prices are in `../vendor-due-diligence/references/price-table.md`. The tool name is `muhammadafzal--uk-hm-treasury-sanctions-scraper`, possibly with a server prefix, underscores or a shortened suffix.
+The UK sanctions Actor, read on 2026-12-17 from its live schema and given one small test run through this contract the same day. A three-row screen took about 80 seconds, because every run downloads the whole list, so keep waiting with `get-actor-run`. Paths in this file are relative to the `sanctions-screening` skill folder. Prices are in `../vendor-due-diligence/references/price-table.md`. The tool name is `muhammadafzal--uk-hm-treasury-sanctions-scraper`, possibly with a server prefix, underscores or a shortened suffix.
 
 ---
 

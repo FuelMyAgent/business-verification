@@ -27,7 +27,7 @@ Read before the first call in a conversation: `references/contractor-contracts.m
 
 7. **Wait for every run to finish.** A tool response with status `RUNNING` or `READY` is not a result. Call `get-actor-run` with the `runId` and `waitSecs: 45`, repeat until the status is `SUCCEEDED`, `FAILED`, `ABORTED` or `TIMED-OUT`, up to 10 times (CSLB takes 10 to 15 seconds a license, and Arizona's detail mode is slow). Never report a run as done while it is still running, and never invent rows.
 
-8. **Fetch the results**, whatever the status: `get-dataset-items` with the run's default `datasetId` and `limit` at least the cap. Check that the rows are for the license or business asked about (not the sample default, not Miami CGC licenses from Florida's defaults). When a name search returns several licensees, list them and ask which one, as the verification rules say.
+8. **Fetch the results**, whatever the status: `get-dataset-items` with the run's default `datasetId` and `limit` at least the cap. Read the run's status message too: a run can finish `SUCCEEDED` with a message that starts "Failed", which is a failed check, not "not found". Check that the rows are for the license or business asked about (not the sample default, not Miami CGC licenses from Florida's defaults). When a name search returns several licensees, list them and ask which one, as the verification rules say.
 
 9. **Answer** as below. Then offer what fits: the company's registration (`company-records-check` skill), a sanctions screen, or a full vendor check (`vendor-due-diligence` skill).
 
@@ -62,5 +62,7 @@ End with: "This is the public license record as the board publishes it, not a ce
 - Florida returns only Miami CGC licenses, or nothing for a license that should exist: the defaults were not cleared. Rerun with `cities`, `licenseTypes` and `statuses` as `[]` and `onlyBusinessLeads: false` after the user agrees.
 - Michigan returns nothing: the `licenseType` probably does not match the credential. Ask the user for the type, or offer one more run with the likely type.
 - Washington returns `dataSource: "LNI_LICENSE_DATA"`: L&I Verify was unavailable and the Actor used L&I's daily license data, where county, owner roles, workers' comp and violation flags are empty, and which covers only Construction, Electrical, Plumbing and Elevator Contractors (a search for an electrician, plumber or other tradesperson then returns nothing). Say so and offer to retry later.
+- Nevada finishes `SUCCEEDED` with no rows and a status message that starts "Failed: the NSCB response could not be parsed": the board's search page has changed and the Actor could not read it (seen in a test run on 2026-12-17). Report the check as not done, give the user the NSCB license search page, and do not present it as "not found".
+- Texas finds nothing for a license number: TDLR numbers carry a prefix (an air conditioning contractor license looks like `TACLA00028749C`). Offer a business-name search under the right program before reporting "not found".
 - CSLB ZIP searches return nothing: that search no longer works at CSLB. Use the license number or name.
 - The run reports a charge limit or "maximum cost per run": the user's Apify spending limit stopped it. Report the rows delivered and suggest raising the limit in Apify Console or a smaller run.

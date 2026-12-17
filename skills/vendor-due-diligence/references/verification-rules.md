@@ -22,10 +22,11 @@ The plugin checks **public licensing and business records**: whether a contracto
 ## "Not found" is not "unlicensed"
 
 A search that returns no record means only that this source, with this input, returned nothing. Before telling the user a license or company was not found:
-1. Check the input: the right board and license type (Michigan, Connecticut, Washington and California DCA search one type or board at a time), the exact license-number format, the legal name rather than a trade name or the other way round.
-2. Check that the "all statuses" setting was sent; otherwise expired, suspended and revoked records are hidden.
-3. Say whether the source lists active records only (Oregon CCB, New York DOS, Wisconsin franchises, Pennsylvania and Colorado daycare data): there, absence means "not on the active list as of <date>".
-4. Say which state boards were searched and that the trade may be licensed locally (city or county) or not licensed at all in that state; the plugin does not know every state's licensing rules, so do not state that a license is legally required unless the user or the board's own page says so.
+1. Check the run itself. It must have finished `SUCCEEDED`, and its status message, and its key-value record `OUTPUT` when it has one, must not report a failure. A run can finish `SUCCEEDED` with no rows and a message that starts "Failed" when the board's website has changed. The Nevada Actor did this in a test run on 2026-12-17. Such a run is a failed check, not a "not found": list it under "Not checked" with the Actor's message and the board's own lookup page.
+2. Check the input: the right board and license type (Michigan, Connecticut, Washington and California DCA search one type or board at a time), the exact license-number format, the legal name rather than a trade name or the other way round.
+3. Check that the "all statuses" setting was sent; otherwise expired, suspended and revoked records are hidden.
+4. Say whether the source lists active records only (Oregon CCB, New York DOS, Wisconsin franchises, Pennsylvania and Colorado daycare data): there, absence means "not on the active list as of <date>".
+5. Say which state boards were searched and that the trade may be licensed locally (city or county) or not licensed at all in that state; the plugin does not know every state's licensing rules, so do not state that a license is legally required unless the user or the board's own page says so.
 Then report: "No record found in <source> for <input> on <date>."
 
 ## Matching a record to the right business

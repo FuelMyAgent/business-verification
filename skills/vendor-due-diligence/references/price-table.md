@@ -51,7 +51,7 @@ Always estimate as **runs × start fee + records × price per record**. A run re
 | `sec-form-d-scraper` | SEC EDGAR Form D private-offering notices | Form D filing | USD 0.010001 | **USD 0.025004** | `maxResults` (10) | 5 filings: about USD 0.08 |
 | `guidestar-propublica-nonprofit-scraper` | ProPublica Nonprofit Explorer (IRS data, Form 990) | organization | USD 0.005001 | USD 0.006251 | `maxResults` (25) | 1 EIN: about USD 0.01 |
 | `poland-krs-financial-statements-scraper` | Poland KRS financial-documents register | filing | USD 0.010001 (plus USD 0.005001 per saved file, which cannot occur today) | USD 0.006251 | `maxResults` (100) | 3 filings: about USD 0.04 |
-| `poland-krz-national-debtor-registry-scraper` | Poland KRS extract: insolvency and enforcement entries | proceeding | USD 0.01 | USD 0.005 | `maxResults` (100) | no entries returned: likely USD 0.005 (not documented); 2 proceedings: USD 0.025 |
+| `poland-krz-national-debtor-registry-scraper` | Poland KRS extract: insolvency and enforcement entries | proceeding | USD 0.01 | USD 0.005 | `maxResults` (100) | no entries returned: USD 0.005 (start fee only, seen in a test run); 2 proceedings: USD 0.025 |
 | `impressum-eu-legal-notice-extractor` | A company website's Impressum or legal notice | website | USD 0.003001 | USD 0.006251 | one record per URL in `startUrls` | 1 website: about USD 0.01 |
 | `minnesota-franchise-registrations-scraper` | Minnesota Department of Commerce franchise filings | document | **USD 0.015** | none | `maxResults` (25) | 10 documents: about USD 0.15 |
 | `wisconsin-franchise-search-scraper` | Wisconsin DFI active franchise registrations | registration | USD 0.013552 | USD 0.006251 | `maxItems` (50) | 1 match: about USD 0.02 |

@@ -1,6 +1,6 @@
 {
   "name": "business-verification",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Verify contractors, licensed professionals and companies from your AI agent: contractor licenses on 16 state boards (Arizona ROC, California CSLB, Florida DBPR, Texas TDLR, Washington L&I and 11 more) with status, bonds, insurance and discipline; professional licenses (CPAs, FINRA brokers, California, Illinois and Virginia boards, child care, cannabis, FMCSA motor carriers, city business licenses); company registrations and filings (Florida, New York, Colorado, Connecticut and Oregon registries, SEC EDGAR and Form D, US nonprofits, Polish KRS, EU Impressum, franchise registrations); UK sanctions screening and recent court opinions, combined into vendor due-diligence reports. Public records only, not a consumer reporting agency. Pay per record on your Apify account.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

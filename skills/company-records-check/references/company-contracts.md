@@ -1,6 +1,6 @@
 # Company record Actor contracts
 
-Business registries, SEC filings, nonprofit records, Polish court-register data, EU legal notices, franchise registrations and published court opinions, read on 2026-12-17 from the Actors' live schemas; none was run through the plugin before release. Paths in this file are relative to the `company-records-check` skill folder. Prices are in `../vendor-due-diligence/references/price-table.md`. Tool names are `muhammadafzal--<slug>`, possibly with a server prefix, underscores or a shortened suffix. Never add fields an input does not list.
+Business registries, SEC filings, nonprofit records, Polish court-register data, EU legal notices, franchise registrations and published court opinions, read on 2026-12-17 from the Actors' live schemas, and each had one small test run through these contracts the same day; notes that say "seen in a test run" come from those runs. Paths in this file are relative to the `company-records-check` skill folder. Prices are in `../vendor-due-diligence/references/price-table.md`. Tool names are `muhammadafzal--<slug>`, possibly with a server prefix, underscores or a shortened suffix. Never add fields an input does not list.
 
 ---
 
@@ -12,7 +12,7 @@ Input, by name:
 ```json
 {"searchTerms": ["Sunshine Holdings LLC"], "searchType": "entityName", "maxResults": 3, "includeFilingHistory": false}
 ```
-By FEI/EIN: `{"searchTerms": ["123456789"], "searchType": "feiNumber", "maxResults": 1}`. By document number: there is no search type for it; pass the Sunbiz detail page URL instead, `{"startUrls": [{"url": "https://search.sunbiz.org/Inquiry/CorporationSearch/..."}], "maxResults": 2}`, using a URL the user gives. Whether `startUrls` turns off the "Disney" fallback of `searchTerms` is not documented: keep only the row whose `sourceUrl` matches the URL given, and prefer a `feiNumber` or exact name search when the user has the FEI/EIN or the name.
+By FEI/EIN: `{"searchTerms": ["123456789"], "searchType": "feiNumber", "maxResults": 1}`. By document number: there is no search type for it; pass the Sunbiz detail page URL instead, `{"startUrls": [{"url": "https://search.sunbiz.org/Inquiry/CorporationSearch/..."}], "maxResults": 2}`, using a URL the user gives. In a test run, a `startUrls` lookup with `maxResults` 2 returned only that company, with `searchTerm` null and no "Disney" rows. Still keep only the row whose `sourceUrl` matches the URL given, and prefer a `feiNumber` or exact name search when the user has the FEI/EIN or the name.
 - `searchTerms`: always send. When missing, the Actor falls back to "Disney" (stated in the field description) and bills it. Each term is cut to Sunbiz's 45-character limit.
 - `searchType`: `entityName` (default), `officerOrRegisteredAgent`, `registeredAgent`, `feiNumber`, `address`, `zipCode`. The person searches list every company tied to a name: use them only to check a named principal of the company being vetted (see the verification rules).
 - `maxResults`: default **1**, so a name search returns only the first match, which may be a similarly named company; send 3 to 5. Maximum 1,000.
@@ -130,7 +130,12 @@ Dataset row: `recordId`, `krs`, `nip`, `regon`, `companyName`, `documentType`, `
 
 ## Polish companies, insolvency and enforcement: `poland-krz-national-debtor-registry-scraper`
 
-Bankruptcy, restructuring, liquidation, dissolution, arrears and enforcement entries for a Polish company by KRS or NIP, read from the official KRS extract (Ministry of Justice Open API KRS; a NIP is resolved through the Ministry of Finance VAT White List). One row per court proceeding. A company with no entries should return no rows and cost only the start fee, but **how the Actor signals a clean result, a timeout or a NIP that does not resolve is not documented**: before reporting "no entries returned", check that the run `SUCCEEDED` and read its status message. The KRZ portal itself is not queried, so a proceeding recorded only in KRZ may not appear.
+Bankruptcy, restructuring, liquidation, dissolution, arrears and enforcement entries for a Polish company by KRS or NIP, read from the official KRS extract (Ministry of Justice Open API KRS; a NIP is resolved through the Ministry of Finance VAT White List). One row per court proceeding. A company with no entries returns no rows and costs only the start fee. The run's status message and its key-value record `OUTPUT` say which case you have (seen in test runs on 2026-12-17):
+- No entries: the status message starts `EMPTY:`, `OUTPUT.outcome` is `EMPTY` and the search's `searches[].status` is `EMPTY`.
+- Entries returned: `searches[].status` is `DATA`. When `maxResults` cut the list short, the message starts `PARTIAL:` and `OUTPUT` has `stoppedAtResultCap: true`.
+- How a timeout or a NIP that does not resolve is reported was not tested: anything other than `EMPTY` with no rows is a failed check.
+
+The KRZ portal itself is not queried, so a proceeding recorded only in KRZ may not appear.
 
 Input:
 ```json

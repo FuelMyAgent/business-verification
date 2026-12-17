@@ -37,7 +37,7 @@ When the company is registered in a state or country with no source (for example
 
 3. **Estimate and ask.** Work out runs × start fee + records × price per record from the price table (Form D has a USD 0.025 start fee; Minnesota franchise documents cost USD 0.015 each). Before the first paid run in a conversation, however small, tell the user in one short message which Actor you will run, that it is a paid Actor published by this plugin's author on Apify and billed to their Apify account, and the estimate (for example "about USD 0.06 to look up Sunshine Holdings LLC on Sunbiz, three matches at most"), and wait for a yes. A request to check a company is not a yes. After a yes, ask again before any run estimated above USD 0.50.
 
-4. **Run, wait and fetch**: call the tool, then `get-actor-run` with `waitSecs: 45` until the status is `SUCCEEDED`, `FAILED`, `ABORTED` or `TIMED-OUT` (up to 10 times), then `get-dataset-items` with the run's `datasetId`. A `RUNNING` response is not a result. For ProPublica, also read the key-value record `OUTPUT` when an EIN returns nothing.
+4. **Run, wait and fetch**: call the tool, then `get-actor-run` with `waitSecs: 45` until the status is `SUCCEEDED`, `FAILED`, `ABORTED` or `TIMED-OUT` (up to 10 times), then `get-dataset-items` with the run's `datasetId`. A `RUNNING` response is not a result. Read the status message too: a `SUCCEEDED` run whose message starts "Failed" is a failed check, not "not found". For ProPublica, also read the key-value record `OUTPUT` when an EIN returns nothing.
 
 5. **Match** the rows to the company (identifier, exact legal name, state, address). For name searches, list the candidates and ask when more than one could be it. Discard rows from a default sample search.
 
@@ -77,5 +77,6 @@ Then the cost line: "Apify cost: about USD X for N records in M runs, billed to 
 - Sunbiz returns one company with a similar name: `maxResults` defaults to 1. Rerun with 3 to 5 after the user agrees.
 - SEC EDGAR returns Form 4 rows: `formTypes` was left at its default. Filter them out and send `["10-K", "8-K"]` next time.
 - KRS rows have no figures: expected; the Ministry of Justice repository blocks automated access. Give the filing list and the source link.
-- KRZ returns no rows: check that the run `SUCCEEDED` and read its status message (a timeout or an unresolved NIP may also give no rows). Then report "no insolvency or enforcement entries returned from the KRS extract", not "clean", and say the KRZ portal itself was not queried.
+- KRZ returns no rows: check that the run `SUCCEEDED`, that its status message starts `EMPTY` and that the key-value record `OUTPUT` gives the search's status as `EMPTY`. Any other message, such as a timeout or an unresolved NIP, is a failed check. Only then report "no insolvency or enforcement entries returned from the KRS extract", not "clean", and say the KRZ portal itself was not queried.
+- KRZ's status message starts `PARTIAL`: `maxResults` cut the list of proceedings short. Say so, and offer a rerun with a higher cap.
 - Wisconsin finds nothing for a name late in the alphabet: rerun with `maxPages: 100` before saying "not found".

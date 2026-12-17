@@ -1,6 +1,6 @@
 # Professional and business license Actor contracts
 
-Professional boards, regulated businesses and city business licenses, read on 2026-12-17 from the Actors' live schemas; none was run through the plugin before release. Paths in this file are relative to the `professional-license-check` skill folder. Prices are in `../vendor-due-diligence/references/price-table.md`; Texas TDLR programs (electricians, cosmetologists, tow trucks, auctioneers and others) are in `../contractor-license-check/references/contractor-contracts.md`. Tool names are `muhammadafzal--<slug>`, possibly with a server prefix, underscores or a shortened suffix. Never add fields an input does not list.
+Professional boards, regulated businesses and city business licenses, read on 2026-12-17 from the Actors' live schemas, and each had one small test run through these contracts the same day; notes that say "seen in a test run" come from those runs. Paths in this file are relative to the `professional-license-check` skill folder. Prices are in `../vendor-due-diligence/references/price-table.md`; Texas TDLR programs (electricians, cosmetologists, tow trucks, auctioneers and others) are in `../contractor-license-check/references/contractor-contracts.md`. Tool names are `muhammadafzal--<slug>`, possibly with a server prefix, underscores or a shortened suffix. Never add fields an input does not list.
 
 ---
 
@@ -49,7 +49,7 @@ Input:
 {"licenseNumbers": ["0401002296"], "includeDetails": true, "maxResults": 1}
 ```
 By name: `{"searchQueries": ["Blue Ridge Builders"], "includeDetails": true, "maxResults": 10}`.
-- `licenseNumbers`: exact. `searchQueries`: DPOR's free-text search over names, addresses and license types; up to about 200 matches per term, across every board, so check `board` and `licenseType` in each row.
+- `licenseNumbers`: exact. `searchQueries`: DPOR's free-text search over names, addresses and license types; up to about 200 matches per term, across every board, so check the name, `board` and `licenseType` in each row. The first match can be a different business whose name or DBA contains the words (seen in a test run).
 - `includeDetails`: default true; keep it, because `false` drops `expirationDate`, `rank` and `dbaNames` without saving anything.
 - `maxResults`: default 25. `requestDelayMs`: default 750.
 
