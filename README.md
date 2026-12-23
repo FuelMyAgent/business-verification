@@ -102,17 +102,17 @@ Not covered: contractor boards of the other states, company registries of the ot
 
 ## How to set it up
 
-1. In Claude Code, add the marketplace and install the plugin:
+1. Install the plugin. In Claude Code (2.1.292 or newer), one command adds the FuelMyAgent marketplace and installs it:
 
    ```bash
-   claude plugin marketplace add FuelMyAgent/business-verification
+   claude plugin install business-verification --marketplace FuelMyAgent/fuelmyagent
    ```
 
-   ```bash
-   claude plugin install business-verification@fuelmyagent-verification
-   ```
+   On an older version, run `claude plugin marketplace add FuelMyAgent/fuelmyagent`, then `claude plugin install business-verification@fuelmyagent`. Claude Code downloads plugins with Git, so Git must be installed.
 
-   In Claude chat and Cowork, add the same marketplace from Customize > Plugins once the plugin is listed there.
+   If you installed the plugin earlier from this repository, remove that copy first so it does not load twice; the [changelog](CHANGELOG.md) has the command.
+
+   In the Claude app (chat and Cowork), [open the plugin in Claude](https://claude.ai/customize/plugins/new?marketplace=FuelMyAgent%2Ffuelmyagent&plugin=business-verification). The **Add marketplace** window comes up with the address filled in: press **Sync**, then **Add** on the plugin. To do it by hand, open **Customize > Plugins**, choose **Add > Add marketplace > Add from a repository** and enter `FuelMyAgent/fuelmyagent`, then choose the plugin and press **Add**.
 2. Connect the **business-records** server (in Claude, the plugin's **Connectors** tab; in Claude Code, `/mcp`). It is Apify's official MCP server (`mcp.apify.com`) limited to the plugin's 37 Actors, so a browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try it without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one FuelMyAgent runs.
 3. Ask for a license check, a company record, a sanctions screen or a vendor check.
 
@@ -135,18 +135,18 @@ The skills and the **business-records** server are the same in every app; only t
 | Antigravity, Kiro, Devin, Factory Droid, Augment, Junie, Mistral Vibe | [More agents](#more-agents) | skills and business-records server, plus commands and agent where the app supports them |
 | Any other agent with skills support | [More agents](#more-agents) | skills, plus the server URL added by hand |
 
-Version 1.0.1 passes the plugin validators of Claude Code 2.1.345 and Hermes Agent 1.0.3. The install commands below follow each app's published plugin format, with the same manifests FuelMyAgent ships for every plugin; they were not run in each app for this release.
+Version 1.0.2 passes the plugin validators of Claude Code 2.1.354 and Hermes Agent 1.0.3. On 2026-12-23 the install commands for Claude Code, Codex, GitHub Copilot CLI, Grok Build and Qwen Code were run, and the plugin installed in each. The commands for the other apps follow each app's published plugin format and were not run for this release.
 
 ### OpenAI Codex
 
 Needs Codex CLI 0.142 or newer (`codex update`). The Codex app uses the same settings, so the plugin appears there too.
 
 ```bash
-codex plugin marketplace add FuelMyAgent/business-verification
+codex plugin marketplace add FuelMyAgent/fuelmyagent
 ```
 
 ```bash
-codex plugin add business-verification@fuelmyagent-verification
+codex plugin add business-verification@fuelmyagent
 ```
 
 ```bash
@@ -163,16 +163,16 @@ gemini extensions install https://github.com/FuelMyAgent/business-verification
 
 When Gemini CLI first connects to the business-records server it opens Apify's sign-in page in your browser; if it does not, run `/mcp auth business-records` inside Gemini CLI. The extension adds the skills, the `/license-check`, `/company-check`, `/sanctions-check`, `/vendor-check` and `/vendor-report` commands and the vendor-report-writer subagent. Update it later with `gemini extensions update business-verification`.
 
-Qwen Code installs the same extension: `qwen extensions install FuelMyAgent/business-verification`.
+Qwen Code installs the same extension: `qwen extensions install FuelMyAgent/business-verification:business-verification`.
 
 ### GitHub Copilot CLI and VS Code
 
 ```bash
-copilot plugin marketplace add FuelMyAgent/business-verification
+copilot plugin marketplace add FuelMyAgent/fuelmyagent
 ```
 
 ```bash
-copilot plugin install business-verification@fuelmyagent-verification
+copilot plugin install business-verification@fuelmyagent
 ```
 
 In a Copilot CLI session, run `/mcp auth business-records` to sign in to Apify. The plugin adds the skills, the five commands, the vendor-report-writer agent and the business-records server.
@@ -182,10 +182,10 @@ In VS Code, turn on the `chat.plugins.enabled` setting, run **Chat: Install Plug
 ### Grok Build
 
 ```bash
-grok plugin install FuelMyAgent/business-verification
+grok plugin install FuelMyAgent/business-verification --trust
 ```
 
-Grok asks you to confirm that you trust the plugin; its business-records server stays off until you do. Then open `/mcps`, select **business-records** and press `i` to sign in to Apify.
+`--trust` confirms that you trust the plugin; without it, Grok installs nothing. Then open `/mcps`, select **business-records** and press `i` to sign in to Apify.
 
 ### Grok Bot and Cursor
 
@@ -198,11 +198,7 @@ On grok.com you can use the Actors today without the skills: open Connectors, ad
 Needs Hermes 0.21.6 or newer, which loads Agent Plugins packages (a root `plugin.json`).
 
 ```bash
-hermes plugins install FuelMyAgent/business-verification --no-enable
-```
-
-```bash
-hermes plugins enable business-verification
+hermes plugins install FuelMyAgent/business-verification --enable
 ```
 
 The package declares the business-records server, but Hermes signs in to a remote server only when your own configuration asks for it. Register the server under the same name with browser sign-in, so Hermes uses your Apify account for it. Run this in a terminal, not from a script, because Hermes starts the sign-in only when it can talk to you:
@@ -242,8 +238,8 @@ For the commands and the vendor-report-writer subagent, copy the `opencode/comma
 | Google Antigravity | `agy plugin install https://github.com/FuelMyAgent/business-verification` |
 | Kiro | Powers panel, **Add Custom Power**, **Import power from GitHub**, then `https://github.com/FuelMyAgent/business-verification` |
 | Devin (formerly Windsurf) | `devin plugins install FuelMyAgent/business-verification` |
-| Factory Droid | `droid plugin marketplace add FuelMyAgent/business-verification`, then `droid plugin install business-verification@fuelmyagent-verification --scope user` |
-| Augment (Auggie CLI) | `auggie plugin marketplace add FuelMyAgent/business-verification`, then enable the plugin in `/plugins` |
+| Factory Droid | `droid plugin marketplace add FuelMyAgent/fuelmyagent`, then `droid plugin install business-verification@fuelmyagent --scope user` |
+| Augment (Auggie CLI) | `auggie plugin marketplace add FuelMyAgent/fuelmyagent`, then enable the plugin in `/plugins` |
 | JetBrains Junie CLI | `/extensions marketplace add FuelMyAgent/business-verification`, then `/extensions install business-verification` |
 | Mistral Vibe | clone this repository into `~/.vibe/plugins/business-verification`, run `/reload-plugins`, then `/mcp login business-records` |
 | Cline, Kilo Code, Amp, Goose and other agents that read Agent Skills | `npx skills add FuelMyAgent/business-verification` installs the skills; then add the server URL below as a remote MCP server with OAuth in that app |
