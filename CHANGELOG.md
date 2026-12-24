@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.3 (2026-12-24)
+
+- Virginia: the lookup now returns DPOR's own status, such as `REVOKED` or `TERMINATED`, and says when a record has a Complaints tab. Until now the plugin judged a Virginia license by its expiry date alone, so a revoked license with a future date looked current. DPOR shows a status on few licenses, so the expiry date still counts for the others.
+- Virginia: DPOR often refuses further requests after about 10 records, and sometimes from the start. The skills now send at most 10 license numbers per run, one run after another, and report a number without an answer as not checked, never as "not found".
+- Every skill now treats a run that finishes `SUCCEEDED` with a message that starts "Blocked" as a failed check, as it already did for "Failed".
+- Nevada works again. The board changed its search page on 2026-12-17, and the Actor has been repaired.
+- Tennessee works again. The board changed its search form, lookups failed on 2026-12-23, and the Actor was repaired on 2026-12-24. The skill now knows that a monetary limit can be unlimited, that a name search matches any word of the name, and that a long name search can stop early.
+- Oregon: the bond date is no longer reported, because in the state's list it only repeats the license expiry date.
+- On 2026-12-24 the inputs, output fields and prices in the plugin were compared with all 37 Actors on Apify. Only the Virginia fields had changed. Prices are unchanged.
+
 ## 1.0.2 (2026-12-23)
 
 - Every FuelMyAgent plugin now installs from one marketplace, `FuelMyAgent/fuelmyagent`. In Claude Code it takes one command: `claude plugin install business-verification --marketplace FuelMyAgent/fuelmyagent`. The README has the new steps for the Claude app (a link opens it with the marketplace filled in), Codex, GitHub Copilot CLI, Factory Droid and Augment too. A plugin installed as `business-verification@fuelmyagent-verification` keeps working and updating. To switch, first run `claude plugin marketplace remove fuelmyagent-verification`, which removes that copy, and then the new command. The server may ask you to sign in to Apify again.
