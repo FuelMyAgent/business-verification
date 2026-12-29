@@ -114,9 +114,11 @@ Not covered: contractor boards of the other states, company registries of the ot
 
    In the Claude app (chat and Cowork), [open the plugin in Claude](https://claude.ai/customize/plugins/new?marketplace=FuelMyAgent%2Ffuelmyagent&plugin=business-verification). The **Add marketplace** window comes up with the address filled in: press **Sync**, then **Add** on the plugin. To do it by hand, open **Customize > Plugins**, choose **Add > Add marketplace > Add from a repository** and enter `FuelMyAgent/fuelmyagent`, then choose the plugin and press **Add**.
 2. Connect the **business-records** server (in Claude, the plugin's **Connectors** tab; in Claude Code, `/mcp`). It is Apify's official MCP server (`mcp.apify.com`) limited to the plugin's 37 Actors, so a browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try it without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one FuelMyAgent runs.
+
+   In the browser, click your account on the page **Sign in with Apify**, then **Allow access** on the next page. Both pages ask for full access to your Apify account. This access goes to your AI app, not to FuelMyAgent, and you can remove it at any time in Apify, under **Settings > API & Integrations**. With Claude Code, the second page has an orange notice that Apify has not verified the application. It is about Claude Code, not about this plugin.
 3. Ask for a license check, a company record, a sanctions screen or a vendor check.
 
-In Claude Code, `/mcp` shows the connection state, and `/business-verification:license-check 1000001 California` runs a license check directly.
+In Claude Code, connect the server with `/mcp`: choose **business-records**, then **Authenticate**. Before the sign-in, `/mcp` can show "couldn't load tools" beside it; that is normal. `/business-verification:license-check 1000001 California` runs a license check directly.
 
 ## Other AI agents: Codex, Gemini CLI, Copilot and more
 
