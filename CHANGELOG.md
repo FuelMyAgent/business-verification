@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4 (2026-12-29)
+
+- Arizona: the start fee fell from about USD 0.013 to USD 0.006 per run, because the Actor needs less memory since 2026-12-28. One license now costs about USD 0.14 instead of USD 0.15.
+- Every other price was read again on Apify on 2026-12-29 and has not changed.
+
 ## 1.0.3 (2026-12-24)
 
 - Virginia: the lookup now returns DPOR's own status, such as `REVOKED` or `TERMINATED`, and says when a record has a Complaints tab. Until now the plugin judged a Virginia license by its expiry date alone, so a revoked license with a future date looked current. DPOR shows a status on few licenses, so the expiry date still counts for the others.
