@@ -1,6 +1,6 @@
 # Source routing
 
-Pick the Actor from the place and the kind of record. "Actor" names the tool on the business-records MCP server. Paths in this file are relative to the `vendor-due-diligence` skill folder. Prices are in `references/price-table.md`; inputs in the contracts named in each section.
+Pick the Actor from the place and the kind of record. "Actor" is the Actor slug; its full name is `muhammadafzal/<slug>`, and the skill's section "How to start an Actor" says which tool starts it. Paths in this file are relative to the `vendor-due-diligence` skill folder. Prices are in `references/price-table.md`; inputs in the contracts named in each section.
 
 ## Contractor licenses by state
 
