@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6 (2027-01-02)
+
+- Arizona costs less on Apify since 2027-01-02: USD 0.003 a license, not USD 0.134. One license is now about USD 0.01 instead of USD 0.14, in line with the other 15 state boards. The README, the price table and the skills no longer call it the most expensive lookup, and the agent no longer asks before every Arizona run. It still asks before the first paid run in a conversation and before anything estimated above USD 0.50.
+- The Arizona Actor no longer uses a browser, so the notes that called it slow are gone. Two input fields that it no longer has (`resultsPerPage`, `maxConcurrency`) are out of the contract.
+- Every other price was read again on Apify on 2027-01-02 and has not changed.
+
 ## 1.0.5 (2026-12-31)
 
 - Works with one shared Apify connector. In the Claude app (chat and Cowork) you add the FuelMyAgent connector once, `https://mcp.apify.com/?tools=call-actor,fetch-actor-details`, and sign in to Apify; on a Team or Enterprise plan an owner adds it once for the organization and each member presses Connect. That one connector serves every FuelMyAgent plugin, and Apify's own connector can stay on beside it. The README's set-up step says how. In Claude Code and the other apps nothing changes: the plugin brings its Apify server as before.

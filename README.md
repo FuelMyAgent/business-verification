@@ -256,11 +256,11 @@ https://mcp.apify.com/?tools=muhammadafzal/az-roc-contractor-license-scraper,muh
 
 ## Pricing
 
-The plugin itself is free. Each record is billed by Apify on your account at the Actor's pay-per-event price, plus a start fee per run. Prices below are the Apify Store prices on the FREE tier as of 2026-12-29; paid Apify plans pay the same or less (about 20 percent less on the top tiers for most Actors). A lookup that finds nothing normally charges only the start fee.
+The plugin itself is free. Each record is billed by Apify on your account at the Actor's pay-per-event price, plus a start fee per run. Prices below are the Apify Store prices on the FREE tier as of 2027-01-02; paid Apify plans pay the same or less (about 20 percent less on the top tiers for most Actors). A lookup that finds nothing normally charges only the start fee.
 
 | Source | Actor | Per record | Per run start | Example |
 |---|---|---|---|---|
-| Arizona ROC | `az-roc-contractor-license-scraper` | USD 0.134 | USD 0.006 | 1 license: about USD 0.14 |
+| Arizona ROC | `az-roc-contractor-license-scraper` | USD 0.003 | USD 0.006 | 1 license: about USD 0.01 |
 | California CSLB | `cslb-california-scraper` | USD 0.025 | USD 0.006 | 1 license: about USD 0.03 |
 | Colorado DORA | `colorado-contractor-leads` | USD 0.01 | USD 0.005 | 1 license: about USD 0.02 |
 | Connecticut DCP | `connecticut-contractor-directory-leads-scraper` | USD 0.0009 | USD 0.005 | 3 credentials: about USD 0.01 |
@@ -322,8 +322,6 @@ A standard vendor check (one license, one registry record, a sanctions screen of
 
 **Does the sanctions screen cover OFAC?** No. It screens the UK Sanctions List only, with substring matching. Use the US Treasury's own search for OFAC, and the EU and UN lists' own searches for theirs.
 
-**Why does Arizona cost more?** The Arizona Actor is priced at USD 0.134 a license, against about USD 0.01 to 0.03 on most other boards. It runs a browser on the Registrar's portal and, for the bond, complaints and classifications, opens each license's detail page. The agent asks before every Arizona run.
-
 **Do I need API keys?** No. Apify signs you in through your browser, and the Actors need no other keys.
 
 ## Skills and commands in this plugin
@@ -343,4 +341,4 @@ Codex and Hermes Agent load the skills and the business-records server only; the
 
 Source: https://github.com/FuelMyAgent/business-verification. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/FuelMyAgent/business-verification/issues. The Actors are published on Apify Store under the `muhammadafzal` account.
 
-Last verified: 2026-12-29 for prices and 2026-12-24 for everything else. On 2026-12-29 every price was read again from the live Apify listings, and only Arizona's start fee had changed, from about USD 0.013 to USD 0.006 per run. On 2026-12-24 the inputs, output fields and prices in this plugin were compared with the live Apify listing of all 37 Actors, and the Nevada, Oregon, Tennessee and Virginia lookups were run again. Nevada and Tennessee return records again after their boards changed their websites, and Virginia now returns DPOR's own status. On 2026-12-17, 35 of the 37 Actors had one small test run with the plugin's own inputs, and every run that returned records had the fields the plugin reads. Arizona ROC and California CSLB were not run. The test runs settled three open questions: Florida's empty lists clear its Miami and general-contractor defaults, a Sunbiz lookup by page URL returns only that company without the "Disney" sample, and the Polish KRZ Actor marks a company with no entries with an `EMPTY` status. Known gaps: the Texas TDLR list of license programs is too long to read in full through Apify's tools, so the plugin names only the documented example programs, and the Polish KRS Actor currently returns filing metadata without financial figures. Known gap in Virginia: DPOR often refuses further requests after about 10 records, so the plugin sends at most 10 license numbers per run and names the ones it could not check.
+Last verified: 2027-01-02 for prices and 2026-12-24 for everything else. On 2027-01-02 every price was read again from the live Apify listings, and only Arizona's had changed, from USD 0.134 to USD 0.003 a license. On 2026-12-24 the inputs, output fields and prices in this plugin were compared with the live Apify listing of all 37 Actors, and the Nevada, Oregon, Tennessee and Virginia lookups were run again. Nevada and Tennessee return records again after their boards changed their websites, and Virginia now returns DPOR's own status. On 2026-12-17, 35 of the 37 Actors had one small test run with the plugin's own inputs, and every run that returned records had the fields the plugin reads. Arizona ROC and California CSLB were not run. The test runs settled three open questions: Florida's empty lists clear its Miami and general-contractor defaults, a Sunbiz lookup by page URL returns only that company without the "Disney" sample, and the Polish KRZ Actor marks a company with no entries with an `EMPTY` status. Known gaps: the Texas TDLR list of license programs is too long to read in full through Apify's tools, so the plugin names only the documented example programs, and the Polish KRS Actor currently returns filing metadata without financial figures. Known gap in Virginia: DPOR often refuses further requests after about 10 records, so the plugin sends at most 10 license numbers per run and names the ones it could not check.
